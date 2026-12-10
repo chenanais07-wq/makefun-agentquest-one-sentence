@@ -1,15 +1,23 @@
-import os
+# SPDX-License-Identifier: MIT
+"""AgentQuest passport-stamp entry."""
 
-TEXT = 'Turn every finished quest into a shareable passport stamp, so users recruit their friends just to show off where their agent has been.'
+from pathlib import Path
+
+ENTRY = (
+    "Turn every finished quest into a shareable passport stamp, "
+    "so users recruit their friends just to show off where their agent has been."
+)
+
+
+def emit_entry(destination: Path = Path("/output/entry.txt")) -> None:
+    """Write the entry to *destination* (creating parents) and print it."""
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(ENTRY + "\n", encoding="utf-8")
+    print(ENTRY)
 
 
 def main() -> None:
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    path = os.path.join(output_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(TEXT + "\n")
-    print(path)
+    emit_entry()
 
 
 if __name__ == "__main__":
